@@ -15,7 +15,7 @@ integration = []
 test-support = ["sqlite"]
 
 [dependencies]
-age = { version = "0.12", default-features = false }
+age = { version = "0.13", default-features = false }
 zeroize = { version = "1.9", features = ["derive"] }
 secrecy = { version = "0.10", features = ["serde"] }
 base64 = "0.23"
@@ -34,7 +34,7 @@ rand = "0.10"
 totp-lite = "2"
 ssh-key = { version = "0.6", features = ["ed25519", "rsa", "rand_core"] }
 rsa = { version = "0.9", default-features = false, features = ["sha2"] }
-signature = "2"
+signature = "3"
 ssh-agent-lib = "0.6"
 libc = "0.2"
 data-encoding = "2"
