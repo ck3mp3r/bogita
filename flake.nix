@@ -19,7 +19,7 @@
     ...
   }:
     flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
+      systems = ["aarch64-darwin" "aarch64-linux" "x86_64-linux"];
       perSystem = {system, ...}: let
         pkgs = import inputs.nixpkgs {inherit system;};
 
@@ -31,7 +31,6 @@
           inherit
             inputs
             system
-            pkgs
             cargoToml
             cargoLock
             ;
@@ -56,7 +55,7 @@
 
       flake = {
         overlays.default = final: prev: {
-          bogita = self.packages.default;
+          bogita = self.packages.${prev.stdenv.hostPlatform.system}.default;
         };
       };
     };
